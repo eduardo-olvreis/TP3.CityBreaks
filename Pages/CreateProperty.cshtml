@@ -1,0 +1,23 @@
+@page
+@model CreatePropertyModel
+@{
+    ViewData["Title"] = "Cadastrar Propriedade";
+}
+
+<h1>Cadastrar Propriedade</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nome</label>
+        <input asp-for="Propriedade.Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Preço por noite</label>
+        <input asp-for="Propriedade.PricePerNight" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Cidade</label>
+        <select asp-for="Propriedade.CityId" asp-items="Model.Cidades" class="form-select"></select>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

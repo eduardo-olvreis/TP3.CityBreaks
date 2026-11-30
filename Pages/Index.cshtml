@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<h1>Cidades</h1>
+
+@foreach (var cidade in Model.Cidades)
+{
+    <h3 class="mt-4"><a asp-page="/CityDetails" asp-route-name="@cidade.Name">@cidade.Name</a> - @cidade.Country.CountryName</h3>
+    <ul>
+        @foreach (var propriedade in cidade.Properties)
+        {
+            <li>
+                @propriedade.Name - Preço por noite: @propriedade.PricePerNight.ToString("F2")
+                <a asp-page="/EditProperty" asp-route-id="@propriedade.Id">Editar</a>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@propriedade.Id" class="d-inline">
+                    <button type="submit" class="btn btn-link p-0">Excluir</button>
+                </form>
+            </li>
+        }
+    </ul>
+}

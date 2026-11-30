@@ -1,0 +1,17 @@
+@page "{name}"
+@model CityDetailsModel
+@{
+    ViewData["Title"] = "Detalhes da Cidade";
+}
+
+<h1>@Model.Cidade.Name</h1>
+
+<p>País: @Model.Cidade.Country.CountryName (@Model.Cidade.Country.CountryCode)</p>
+
+<h3>Propriedades</h3>
+<ul>
+    @foreach (var propriedade in Model.Cidade.Properties)
+    {
+        <li>@propriedade.Name - Preço por noite: @propriedade.PricePerNight.ToString("F2")</li>
+    }
+</ul>
